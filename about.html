@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — MĀKI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .story-section {
+      padding: 7rem 2.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .story-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+    @media (max-width: 900px) { .story-layout { grid-template-columns: 1fr; gap: 2.5rem; } }
+    .story-text p { margin-bottom: 1.25rem; }
+    .story-img {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(0,191,255,0.12);
+      aspect-ratio: 4/3;
+    }
+    .story-img img { width: 100%; height: 100%; object-fit: cover; }
+    .team-section {
+      padding: 7rem 2.5rem;
+      border-top: 1px solid rgba(0,191,255,0.08);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.75rem;
+      margin-top: 3rem;
+    }
+    .team-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(0,191,255,0.08);
+      border-radius: 10px;
+      padding: 1.75rem;
+      transition: border-color 0.4s, transform 0.4s;
+    }
+    .team-card:hover {
+      border-color: rgba(0,191,255,0.3);
+      transform: translateY(-4px);
+    }
+    .team-avatar {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(0,191,255,0.25), rgba(0,191,255,0.05));
+      border: 2px solid rgba(0,191,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-head);
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--cyan);
+      margin-bottom: 1rem;
+    }
+    .team-card h3 { font-size: 1.05rem; color: var(--white); margin-bottom: 0.2rem; }
+    .team-role { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; color: var(--cyan); text-transform: uppercase; margin-bottom: 0.75rem; }
+    .team-card p { font-size: 0.85rem; margin: 0; }
+    .values-section {
+      padding: 7rem 2.5rem;
+      border-top: 1px solid rgba(0,191,255,0.08);
+      background: linear-gradient(180deg, transparent 0%, rgba(0,40,80,0.2) 50%, transparent 100%);
+    }
+    .values-inner { max-width: 1100px; margin: 0 auto; }
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    @media (max-width: 900px) { .values-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .values-grid { grid-template-columns: 1fr; } }
+    .value-item {
+      background: var(--navy-mid);
+      border: 1px solid rgba(0,191,255,0.08);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+    .value-item .value-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+    }
+    .value-item h3 { font-size: 1rem; color: var(--white); margin-bottom: 0.4rem; }
+    .value-item p  { font-size: 0.85rem; margin: 0; }
+  </style>
+</head>
+<body>
+
+<nav id="nav" class="scrolled">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 32 32" fill="none" width="32" height="32"><circle cx="16" cy="10" r="6" fill="#00BFFF"/><path d="M16 16 L8 28 L16 24 L24 28 Z" fill="#00BFFF" opacity="0.7"/></svg>
+    M<span class="macron">Ā</span>KI
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="section-label" style="justify-content:center;">Our Story</div>
+  <h1>Built in <span class="text-cyan">New Zealand.</span><br>Built for the Water.</h1>
+  <p>MĀKI started with a GPS-controlled fishing boat and a passion for engineering. It grew into something bigger.</p>
+</div>
+
+<!-- Origin Story -->
+<div class="story-section">
+  <div class="story-layout">
+    <div class="story-text fade-up">
+      <div class="section-label">How We Started</div>
+      <h2>From a hobby project to an autonomous tech company</h2>
+      <p>MĀKI was founded by Jeffrey To — a Waikato-based engineer with a passion for fishing and a background spanning manufacturing, aeronautical, software, and business management industries.</p>
+      <p>It started as a single GPS-controlled boat built for recreational use. As Jeffrey's career evolved, so did his understanding of what autonomous technology could do in the real world — monitoring water quality, mapping lake beds, inspecting hard-to-reach infrastructure.</p>
+      <p>MĀKI grew from a one-person hobby into a multi-disciplinary team applying emerging autonomous systems to real environmental and industrial challenges across Aotearoa New Zealand.</p>
+      <p>The name MĀKI uses the macron (tohutō) over the A — an intentional nod to te reo Māori and New Zealand's bicultural identity.</p>
+    </div>
+    <div class="story-img fade-up">
+      <img src="Maki Products/USV/USV_screenshots/ship_aerial_view.jpg" alt="MĀKI USV on a New Zealand lake" />
+    </div>
+  </div>
+</div>
+
+<!-- Values -->
+<div class="values-section">
+  <div class="values-inner">
+    <div class="section-label">What Drives Us</div>
+    <h2>Our Values</h2>
+    <div class="values-grid">
+      <div class="value-item fade-up">
+        <div class="value-icon">🤝</div>
+        <h3>Together</h3>
+        <p>We collaborate with clients, councils, and communities to solve real problems — not just deliver data.</p>
+      </div>
+      <div class="value-item fade-up">
+        <div class="value-icon">🔧</div>
+        <h3>Kiwi Ingenuity</h3>
+        <p>Designed and built in New Zealand, for New Zealand's unique conditions, regulations, and environments.</p>
+      </div>
+      <div class="value-item fade-up">
+        <div class="value-icon">🌿</div>
+        <h3>Environmental Stewardship</h3>
+        <p>Our technology helps protect and monitor natural environments — from freshwater to coastline.</p>
+      </div>
+      <div class="value-item fade-up">
+        <div class="value-icon">⚡</div>
+        <h3>End-to-End</h3>
+        <p>We design the hardware and the software. Integrated from the ground up — not bolted together.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Team -->
+<div id="team" class="team-section">
+  <div class="section-label">The Team</div>
+  <h2>The People Behind MĀKI</h2>
+  <p style="margin-top:0.75rem;max-width:58ch;">A multi-disciplinary team of engineers, operators, and technologists who've worked across mining, aeronautics, software, and environmental fields.</p>
+
+  <div class="team-grid">
+    <div class="team-card fade-up">
+      <div class="team-avatar">JT</div>
+      <h3>Jeffrey To</h3>
+      <div class="team-role">Founder &amp; Managing Director</div>
+      <p>B.Eng(Hons), PhD (Engineering), PGDip(Bus), PRINCE2. Mechanical engineer turned business leader across mining, manufacturing, aeronautical and IT sectors.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">RA</div>
+      <h3>Rod Agno</h3>
+      <div class="team-role">Senior Aeronautical Engineer</div>
+      <p>BSAE. 13+ years in NZ aviation. Expertise in CAA regulations, electronics, radio communications, and CAD design.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">JC</div>
+      <h3>Jase Cook</h3>
+      <div class="team-role">USV Pilot / Operator</div>
+      <p>Multi-disciplinary background in mechanical, electrical, and electronic systems. On-site field operator ensuring client satisfaction on every deployment.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">TH</div>
+      <h3>Tamehana Hohepa</h3>
+      <div class="team-role">Technical Operations Support</div>
+      <p>Automation enthusiast driving continuous R&amp;D improvement across MĀKI's autonomous platform programme.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">RR</div>
+      <h3>Ryan Ranby</h3>
+      <div class="team-role">UAV Pilot / Operator</div>
+      <p>Specialist in aerial imaging, photogrammetry, plant health mapping, terrain modelling, orthophoto, and 3D mapping.</p>
+    </div>
+    <div class="team-card fade-up">
+      <div class="team-avatar">JL</div>
+      <h3>Jacky Lam</h3>
+      <div class="team-role">Agile Coach, Project Manager</div>
+      <p>Expertise in legacy system integrations, risk mitigation, Scrum and Agile delivery for complex multi-stakeholder programmes.</p>
+    </div>
+  </div>
+</div>
+
+<section style="padding:5rem 2.5rem;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(0,191,255,0.07) 0%,transparent 70%);">
+  <h2>Work with our team</h2>
+  <p style="margin:1rem auto 2.5rem;max-width:50ch;">Got a survey project, an asset to inspect, or a waterway to map? Let's talk about what MĀKI can do for you.</p>
+  <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+</section>
+
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:1.3rem;">
+        <svg viewBox="0 0 32 32" fill="none" width="28" height="28"><circle cx="16" cy="10" r="6" fill="#00BFFF"/><path d="M16 16 L8 28 L16 24 L24 28 Z" fill="#00BFFF" opacity="0.7"/></svg>
+        M<span class="macron">Ā</span>KI
+      </div>
+      <p>Autonomous unmanned vehicles and intelligent monitoring systems. New Zealand made.</p>
+    </div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">All Services</a></li></ul></div>
+    <div class="footer-col"><h4>Products</h4><ul><li><a href="products.html">All Products</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="#team">Team</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 MĀKI. New Zealand.</span><span>info@maki.nz</span></div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 0);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Local-only helpers and source notes
+start.bat
+maki-company-summary.md
+
+# Large raw media not referenced by the static site
+*.mp4
+*.mkv
+
+# OS/editor clutter
+.DS_Store
+Thumbs.db
+.vscode/

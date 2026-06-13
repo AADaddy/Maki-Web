@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MĀKI — Together, We'll Make Waves</title>
+  <meta name="description" content="MĀKI designs, builds, and operates autonomous unmanned vehicles and intelligent monitoring systems for environmental, industrial, and recreational applications." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js (global) -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+  <!-- GSAP -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ── Index-specific styles ───────────────────────────── */
+    #three-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    #page-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Hero ───────────────────────────────────────────── */
+    #hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 0 2.5rem 5rem;
+      position: relative;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      max-width: 780px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 1.4rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: heroReveal 0.8s 0.3s forwards ease-out;
+    }
+    .hero-tag::before {
+      content: '';
+      width: 28px; height: 2px;
+      background: var(--cyan);
+      display: block;
+    }
+
+    .hero-title {
+      font-size: clamp(3.5rem, 9vw, 7.5rem);
+      font-weight: 900;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: heroReveal 0.9s 0.5s forwards ease-out;
+    }
+
+    .hero-title .accent { color: var(--cyan); }
+    .hero-title .macron-line {
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 1.8vw, 1.25rem);
+      color: rgba(240,244,248,0.65);
+      max-width: 55ch;
+      line-height: 1.65;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroReveal 0.9s 0.75s forwards ease-out;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: heroReveal 0.9s 1s forwards ease-out;
+      pointer-events: all;
+    }
+
+    @keyframes heroReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      color: rgba(240,244,248,0.35);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      pointer-events: none;
+      animation: heroReveal 1s 1.4s forwards ease-out;
+      opacity: 0;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--cyan), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { opacity: 0.4; transform: scaleY(1); }
+      50%      { opacity: 1;   transform: scaleY(1.15); }
+    }
+
+    /* ── Journey scroll wrapper ─────────────────────────── */
+    #scroll-journey {
+      /* Each section is 100vh for scroll scrub */
+    }
+
+    .journey-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 2.5rem;
+      pointer-events: none;
+    }
+
+    .journey-content {
+      max-width: 560px;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+      pointer-events: all;
+    }
+
+    .journey-section.visible .journey-content {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .journey-section:nth-child(even) {
+      justify-content: flex-end;
+    }
+
+    .journey-section:nth-child(even) .journey-content {
+      transform: translateX(30px);
+    }
+
+    .journey-section:nth-child(even).visible .journey-content {
+      transform: translateX(0);
+    }
+
+    .journey-num {
+      font-size: 5rem;
+      font-weight: 900;
+      color: rgba(0,191,255,0.08);
+      line-height: 1;
+      font-family: var(--font-head);
+      margin-bottom: -1.5rem;
+    }
+
+    .journey-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .journey-label::before { content: ''; width: 20px; height: 2px; background: var(--cyan); display: block; }
+
+    .journey-content h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      margin-bottom: 1rem;
+    }
+
+    .journey-content p {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .journey-tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* ── Sections below Three.js journey ────────────────── */
+    #below-fold {
+      background: var(--navy);
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ── Stats bar ──────────────────────────────────────── */
+    #stats-bar {
+      background: var(--navy-mid);
+      border-top: 1px solid rgba(0,191,255,0.1);
+      border-bottom: 1px solid rgba(0,191,255,0.1);
+      padding: 3rem 2.5rem;
+    }
+
+    .stats-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── Services overview ──────────────────────────────── */
+    #services-overview {
+      padding: 7rem 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3.5rem;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    /* Service card extended */
+    .service-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(0,191,255,0.08);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    .service-card:hover {
+      border-color: rgba(0,191,255,0.35);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(0,191,255,0.07);
+    }
+
+    .service-card-img {
+      height: 200px;
+      overflow: hidden;
+      background: var(--navy-light);
+      position: relative;
+    }
+    .service-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .service-card:hover .service-card-img img { transform: scale(1.06); }
+
+    .service-card-img-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--navy-light) 0%, rgba(0,191,255,0.06) 100%);
+    }
+
+    .service-card-img-placeholder svg {
+      width: 48px;
+      height: 48px;
+      color: var(--cyan);
+      opacity: 0.5;
+    }
+
+    .service-card-body {
+      padding: 1.75rem;
+    }
+
+    .service-card-body h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.6rem;
+      color: var(--white);
+    }
+
+    .service-card-body p {
+      font-size: 0.9rem;
+      margin: 0 0 1.2rem;
+    }
+
+    .service-link {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: gap 0.3s ease;
+    }
+    .service-link:hover { gap: 0.7rem; color: var(--white); }
+
+    /* ── Solutions ──────────────────────────────────────── */
+    #solutions {
+      background: linear-gradient(180deg, transparent 0%, rgba(0,40,80,0.3) 50%, transparent 100%);
+      padding: 7rem 2.5rem;
+    }
+
+    .solutions-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .solutions-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 580px) {
+      .solutions-grid { grid-template-columns: 1fr; }
+    }
+
+    .solution-pill {
+      background: var(--navy-mid);
+      border: 1px solid rgba(0,191,255,0.1);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      transition: border-color 0.4s, transform 0.4s;
+    }
+    .solution-pill:hover {
+      border-color: rgba(0,191,255,0.35);
+      transform: translateY(-3px);
+    }
+    .solution-icon {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      background: rgba(0,191,255,0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--cyan);
+    }
+    .solution-icon svg { width: 22px; height: 22px; }
+    .solution-pill h3 { font-size: 1rem; color: var(--white); margin-bottom: 0.3rem; }
+    .solution-pill p  { font-size: 0.85rem; margin: 0; }
+
+    /* ── Products Preview ───────────────────────────────── */
+    #products-preview {
+      padding: 7rem 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .products-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .products-split { grid-template-columns: 1fr; }
+    }
+
+    .product-category {
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: pointer;
+    }
+
+    .product-category-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform 0.6s ease;
+    }
+    .product-category:hover .product-category-bg { transform: scale(1.04); }
+
+    .product-category-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(6,16,30,0.95) 0%, rgba(6,16,30,0.4) 50%, transparent 100%);
+    }
+
+    .product-category-content {
+      position: relative;
+      padding: 2rem;
+    }
+
+    .product-category-content .tag { margin-bottom: 0.75rem; }
+    .product-category-content h2 { font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .product-category-content p  { font-size: 0.9rem; margin-bottom: 1.25rem; }
+
+    /* ── Clients ────────────────────────────────────────── */
+    #clients {
+      padding: 5rem 2.5rem;
+      border-top: 1px solid rgba(0,191,255,0.08);
+      border-bottom: 1px solid rgba(0,191,255,0.08);
+    }
+
+    .clients-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .clients-inner h4 {
+      margin-bottom: 2.5rem;
+      color: var(--grey);
+      font-size: 0.75rem;
+    }
+
+    .clients-logos {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 2rem;
+      align-items: center;
+    }
+
+    .client-name {
+      font-family: var(--font-head);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--grey);
+      text-transform: uppercase;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 4px;
+      transition: color 0.3s, border-color 0.3s;
+    }
+    .client-name:hover { color: var(--cyan); border-color: rgba(0,191,255,0.3); }
+
+    /* ── CTA Banner ─────────────────────────────────────── */
+    #cta-banner {
+      padding: 7rem 2.5rem;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 50%, rgba(0,191,255,0.08) 0%, transparent 70%);
+    }
+
+    #cta-banner h2 { margin-bottom: 1.25rem; }
+    #cta-banner p  { margin: 0 auto 2.5rem; font-size: 1.15rem; }
+
+    .cta-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ── Navigation ─────────────────────────────────────────── -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="16" cy="10" r="6" fill="#00BFFF"/>
+      <path d="M16 16 L8 28 L16 24 L24 28 Z" fill="#00BFFF" opacity="0.7"/>
+    </svg>
+    M<span class="macron">Ā</span>KI
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
+  </ul>
+  <div class="nav-hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── Three.js Canvas (fixed background) ─────────────────── -->
+<canvas id="three-canvas"></canvas>
+
+<!-- ── Page Content ───────────────────────────────────────── -->
+<div id="page-content">
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-inner">
+      <span class="hero-tag">New Zealand · Waikato · Est. 2020</span>
+      <h1 class="hero-title">
+        Together,<br>
+        We'll <span class="accent">Make</span><br>
+        Waves.
+      </h1>
+      <p class="hero-subtitle">
+        MĀKI designs, builds, and operates autonomous unmanned vehicles and intelligent
+        monitoring systems — for the places humans can't easily go.
+      </p>
+      <div class="hero-actions">
+        <a href="services.html" class="btn btn-primary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Explore Services
+        </a>
+        <a href="products.html" class="btn btn-outline">Our Products</a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      Scroll to explore
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Scroll Journey -->
+  <div id="scroll-journey">
+
+    <!-- Scene 1: Environmental Monitoring -->
+    <div class="journey-section" id="journey-1">
+      <div class="journey-content">
+        <div class="journey-num">01</div>
+        <div class="journey-label">Service</div>
+        <h2>Environmental Monitoring &amp; Water Sampling</h2>
+        <p>Real-time water quality data using autonomous USVs fitted with advanced sensors. Measuring temperature, turbidity, dissolved oxygen, chlorophyll-a, and blue-green algae — in real time.</p>
+        <div class="journey-tags">
+          <span class="tag tag-cyan">USV Survey</span>
+          <span class="tag tag-cyan">Water Quality</span>
+          <span class="tag tag-cyan">Algal Bloom Detection</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 2: Bathymetric Surveying -->
+    <div class="journey-section" id="journey-2">
+      <div class="journey-content">
+        <div class="journey-num">02</div>
+        <div class="journey-label">Service</div>
+        <h2>Bathymetric Surveying &amp; Mapping</h2>
+        <p>High-resolution underwater depth mapping using single and multibeam sonar. Centimetre-level accuracy via RTK GNSS. Lakes, rivers, harbours, stormwater ponds — fully mapped.</p>
+        <div class="journey-tags">
+          <span class="tag tag-cyan">Multibeam Sonar</span>
+          <span class="tag tag-cyan">RTK GNSS</span>
+          <span class="tag tag-cyan">Sediment Volume</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 3: Topographic Surveying -->
+    <div class="journey-section" id="journey-3">
+      <div class="journey-content">
+        <div class="journey-num">03</div>
+        <div class="journey-label">Service</div>
+        <h2>Topographic &amp; Topo-Bathymetric Surveying</h2>
+        <p>Drone photogrammetry maps above the waterline. Combined with sonar data, MĀKI produces a unified 3D model spanning land and lakebed — a single dataset for engineering and planning.</p>
+        <div class="journey-tags">
+          <span class="tag tag-cyan">UAV Photogrammetry</span>
+          <span class="tag tag-cyan">3D Terrain Model</span>
+          <span class="tag tag-cyan">Flood Risk</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scene 4: Asset Inspection / Products -->
+    <div class="journey-section" id="journey-4">
+      <div class="journey-content">
+        <div class="journey-num">04</div>
+        <div class="journey-label">Service</div>
+        <h2>Asset Inspection &amp; Management</h2>
+        <p>ROVs, drones, and specialised sensors inspect hard-to-reach infrastructure — dams, bridges, harbour assets, aquaculture facilities — detecting wear, cracks, and biofouling without costly manual access.</p>
+        <div class="journey-tags">
+          <span class="tag tag-cyan">ROV Inspection</span>
+          <span class="tag tag-cyan">Drone Survey</span>
+          <span class="tag tag-cyan">Infrastructure</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /scroll-journey -->
+
+  <!-- ── Below Fold ──────────────────────────────────────── -->
+  <div id="below-fold">
+
+    <!-- Stats Bar -->
+    <div id="stats-bar">
+      <div class="stats-inner">
+        <div class="stat-block fade-up">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Autonomous Platforms</div>
+        </div>
+        <div class="stat-block fade-up">
+          <div class="stat-num">cm</div>
+          <div class="stat-label">RTK GNSS Accuracy</div>
+        </div>
+        <div class="stat-block fade-up">
+          <div class="stat-num">6</div>
+          <div class="stat-label">Council Clients</div>
+        </div>
+        <div class="stat-block fade-up">
+          <div class="stat-num">NZ</div>
+          <div class="stat-label">Designed &amp; Built</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Services Overview -->
+    <div id="services-overview">
+      <div class="services-header">
+        <div>
+          <div class="section-label">What We Do</div>
+          <h2>End-to-End Autonomous<br>Survey Solutions</h2>
+        </div>
+        <a href="services.html" class="btn btn-outline">All Services</a>
+      </div>
+      <div class="grid-3">
+
+        <div class="service-card fade-up">
+          <div class="service-card-img">
+            <img src="Maki Products/USV/USV_screenshots/ship_aerial_view.jpg" alt="MĀKI USV on water" loading="lazy" />
+          </div>
+          <div class="service-card-body">
+            <span class="tag tag-cyan" style="margin-bottom:0.75rem;display:inline-block;">USV</span>
+            <h3>Environmental Monitoring</h3>
+            <p>Real-time sensor data from autonomous surface vessels. Algal bloom detection, water quality, depth sampling.</p>
+            <a href="services.html#monitoring" class="service-link">Learn more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+
+        <div class="service-card fade-up">
+          <div class="service-card-img">
+            <img src="Maki Products/opography and Bathymetry Services/maki_services_screenshots/3d_terrain_model.jpg" alt="3D terrain bathymetric model" loading="lazy" />
+          </div>
+          <div class="service-card-body">
+            <span class="tag tag-cyan" style="margin-bottom:0.75rem;display:inline-block;">Mapping</span>
+            <h3>Bathymetric &amp; Topo Surveying</h3>
+            <p>Multibeam sonar + drone photogrammetry. High-resolution 3D models above and below the waterline.</p>
+            <a href="services.html#bathymetry" class="service-link">Learn more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+
+        <div class="service-card fade-up">
+          <div class="service-card-img">
+            <div class="service-card-img-placeholder">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>
+            </div>
+          </div>
+          <div class="service-card-body">
+            <span class="tag tag-cyan" style="margin-bottom:0.75rem;display:inline-block;">Inspection</span>
+            <h3>Asset Inspection</h3>
+            <p>ROVs, drones and sensors inspect dams, bridges, pipelines and aquaculture infrastructure without manual access.</p>
+            <a href="services.html#inspection" class="service-link">Learn more <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Solutions -->
+    <section id="solutions">
+      <div class="solutions-inner">
+        <div class="section-label">Technology Platforms</div>
+        <h2>Hardware + Software.<br><span class="text-cyan">Both, Integrated.</span></h2>
+        <p style="margin-top:1rem;max-width:58ch;">Most companies build hardware <em>or</em> software. MĀKI does both — designing custom vehicles and the intelligent systems that run them, end-to-end.</p>
+
+        <div class="solutions-grid">
+
+          <div class="solution-pill fade-up">
+            <div class="solution-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0"/><path d="M3 12h18M12 3a15 15 0 010 18"/></svg>
+            </div>
+            <div>
+              <h3>USV Boats</h3>
+              <p>Autonomous surface vessels (MK-III). RTK GNSS, 4G, multibeam sonar, modular sensor payloads.</p>
+            </div>
+          </div>
+
+          <div class="solution-pill fade-up">
+            <div class="solution-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            </div>
+            <div>
+              <h3>UAV / Drones</h3>
+              <p>Custom aerial platforms with RGB, multispectral, and thermal payloads for photogrammetry and mapping.</p>
+            </div>
+          </div>
+
+          <div class="solution-pill fade-up">
+            <div class="solution-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 22V12M12 12L6 7M12 12l6-5M2 17l4.5-2.5M22 17l-4.5-2.5"/></svg>
+            </div>
+            <div>
+              <h3>ROVs</h3>
+              <p>Underwater inspection vehicles with HD cameras, sonar, and manipulators for dam, harbour, and aquaculture inspections.</p>
+            </div>
+          </div>
+
+          <div class="solution-pill fade-up">
+            <div class="solution-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>
+            </div>
+            <div>
+              <h3>IoT Solutions</h3>
+              <p>Custom connected monitoring systems — reef frames, sensor networks, infrastructure health — transmitting to secure cloud platforms.</p>
+            </div>
+          </div>
+
+          <div class="solution-pill fade-up">
+            <div class="solution-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17H3a2 2 0 01-2-2V5a2 2 0 012-2h14a2 2 0 012 2v2"/><rect x="9" y="11" width="6" height="6" rx="1"/></svg>
+            </div>
+            <div>
+              <h3>Software &amp; AI Camera</h3>
+              <p>Edge AI systems for autonomous wildlife detection — wallaby, fish — in remote areas with limited power and connectivity.</p>
+            </div>
+          </div>
+
+          <div class="solution-pill fade-up">
+            <div class="solution-icon">
+              <svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 010 20M12 2a15.3 15.3 0 000 20"/></svg>
+            </div>
+            <div>
+              <h3>Satellite Imagery</h3>
+              <p>High-resolution satellite analysis for large-scale land/water change detection and environmental planning.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Products Preview -->
+    <section id="products-preview">
+      <div class="section-label">Products</div>
+      <h2>Built for Industry.<br>Designed for Everyone.</h2>
+      <p style="margin-top:1rem;">From professional survey platforms to recreational kayaks — MĀKI's hardware expertise spans both.</p>
+
+      <div class="products-split" style="margin-top:3.5rem;">
+        <a href="products.html#technical" class="product-category">
+          <div class="product-category-bg" style="background-image: url('Maki Products/USV/USV_screenshots/ship_on_water_sunset.jpg');"></div>
+          <div class="product-category-overlay"></div>
+          <div class="product-category-content">
+            <span class="tag tag-cyan">Technical</span>
+            <h2>Survey Platforms</h2>
+            <p>MK-III USV, ROVs, AUVs — professional autonomous hardware.</p>
+            <span class="btn btn-outline" style="pointer-events:none;">Explore →</span>
+          </div>
+        </a>
+
+        <a href="products.html#recreational" class="product-category">
+          <div class="product-category-bg" style="background: linear-gradient(135deg, #0D1F3C 0%, #112244 100%); display:flex; align-items:center; justify-content:center;">
+            <svg width="80" height="80" fill="none" stroke="#00BFFF" stroke-width="1.2" viewBox="0 0 24 24" style="opacity:0.35;position:absolute;">
+              <path d="M20 21c-1.654 0-3.169-.974-4.5-2C14.169 17.974 12.654 17 11 17s-3.169.974-4.5 2C5.169 21.026 3.654 22 2 22M20 17c-1.654 0-3.169-.974-4.5-2C14.169 13.974 12.654 13 11 13s-3.169.974-4.5 2C5.169 17.026 3.654 18 2 18M20 13c-1.654 0-3.169-.974-4.5-2C14.169 9.974 12.654 9 11 9S7.831 9.974 6.5 11C5.169 12.026 3.654 13 2 13"/>
+            </svg>
+          </div>
+          <div class="product-category-overlay"></div>
+          <div class="product-category-content">
+            <span class="tag tag-yellow">Recreational</span>
+            <h2>Kayaks &amp; Kits</h2>
+            <p>Drop-Stitch inflatable kayaks, electric motor kits, GPS bait boat kits.</p>
+            <span class="btn btn-outline" style="pointer-events:none;">Explore →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Clients -->
+    <section id="clients">
+      <div class="clients-inner">
+        <h4>Trusted by New Zealand's leading councils and organisations</h4>
+        <div class="clients-logos">
+          <span class="client-name">Waikato Regional Council</span>
+          <span class="client-name">Ōtorohanga District Council</span>
+          <span class="client-name">Waikato District Council</span>
+          <span class="client-name">Submerged Services</span>
+          <span class="client-name">T7</span>
+          <span class="client-name">Pak'nSave</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section id="cta-banner">
+      <div class="section-label" style="justify-content:center;">Work With Us</div>
+      <h2>Ready to map what's<br>beneath the surface?</h2>
+      <p>Whether you need a lake surveyed, an asset inspected, or a custom autonomous solution — let's talk.</p>
+      <div class="cta-actions">
+        <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+        <a href="services.html" class="btn btn-outline">View All Services</a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="font-size:1.3rem;">
+            <svg viewBox="0 0 32 32" fill="none" width="28" height="28"><circle cx="16" cy="10" r="6" fill="#00BFFF"/><path d="M16 16 L8 28 L16 24 L24 28 Z" fill="#00BFFF" opacity="0.7"/></svg>
+            M<span class="macron">Ā</span>KI
+          </div>
+          <p>Autonomous unmanned vehicles and intelligent monitoring systems for the places humans can't easily reach. New Zealand made.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="services.html#monitoring">Environmental Monitoring</a></li>
+            <li><a href="services.html#bathymetry">Bathymetric Surveying</a></li>
+            <li><a href="services.html#topographic">Topographic Mapping</a></li>
+            <li><a href="services.html#inspection">Asset Inspection</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Products</h4>
+          <ul>
+            <li><a href="products.html#usv">MK-III USV</a></li>
+            <li><a href="products.html#rov">ROVs</a></li>
+            <li><a href="products.html#recreational">Inflatable Kayaks</a></li>
+            <li><a href="products.html#kits">Motor Kits</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="about.html">About MĀKI</a></li>
+            <li><a href="about.html#team">Our Team</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="https://www.facebook.com/FB.MAKI.NZ" target="_blank">Facebook</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 MĀKI. New Zealand.</span>
+        <span>info@maki.nz · +64 20 4194 1275</span>
+      </div>
+    </footer>
+
+  </div><!-- /below-fold -->
+
+</div><!-- /page-content -->
+
+<script>
+  // Fade-up observer
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+
+<!-- Three.js scene (ES module) -->
+<script src="js/usv.js"></script>
+<script src="js/scene.js"></script>
+
+</body>
+</html>

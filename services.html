@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — MĀKI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .service-detail {
+      padding: 7rem 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .service-detail + .service-detail {
+      border-top: 1px solid rgba(0,191,255,0.08);
+    }
+    .service-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .service-layout.reverse { direction: rtl; }
+    .service-layout.reverse > * { direction: ltr; }
+    @media (max-width: 900px) {
+      .service-layout, .service-layout.reverse { grid-template-columns: 1fr; direction: ltr; }
+    }
+    .service-detail-img {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(0,191,255,0.12);
+      aspect-ratio: 16/10;
+    }
+    .service-detail-img img {
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .service-detail-img-placeholder {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, var(--navy-mid), rgba(0,191,255,0.05));
+      display: flex; align-items: center; justify-content: center;
+    }
+    .service-detail-text .section-label { margin-bottom: 0.75rem; }
+    .service-detail-text h2 { margin-bottom: 1.25rem; }
+    .service-detail-text p  { margin-bottom: 1.25rem; }
+    .detail-list {
+      list-style: none;
+      margin: 1.5rem 0;
+    }
+    .detail-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.5rem 0;
+      color: var(--grey);
+      font-size: 0.95rem;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .detail-list li:last-child { border: none; }
+    .detail-list li::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--cyan);
+      border-radius: 50%;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+    .use-cases {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav" class="scrolled">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 32 32" fill="none" width="32" height="32"><circle cx="16" cy="10" r="6" fill="#00BFFF"/><path d="M16 16 L8 28 L16 24 L24 28 Z" fill="#00BFFF" opacity="0.7"/></svg>
+    M<span class="macron">Ā</span>KI
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="products.html">Products</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="section-label" style="justify-content:center;">What We Do</div>
+  <h1>Autonomous Survey<br><span class="text-cyan">Services</span></h1>
+  <p>Five core service areas — all delivered using MĀKI's autonomous platforms. We go where traditional survey methods can't.</p>
+</div>
+
+<!-- 1. Environmental Monitoring -->
+<div id="monitoring" class="service-detail">
+  <div class="service-layout">
+    <div class="service-detail-img">
+      <img src="Maki Products/USV/USV_screenshots/ship_aerial_view.jpg" alt="MĀKI USV conducting water monitoring" />
+    </div>
+    <div class="service-detail-text fade-up">
+      <div class="section-label">01</div>
+      <h2>Environmental Monitoring &amp; Water Sampling</h2>
+      <p>Real-time water quality data using autonomous USVs fitted with advanced multi-parameter sensors. Our MK-III can cover large lake areas efficiently — collecting data continuously and transmitting it over 4G in real time.</p>
+      <ul class="detail-list">
+        <li>Water temperature, turbidity, dissolved oxygen</li>
+        <li>Chlorophyll-a and phycocyanin (blue-green algae / cyanobacteria)</li>
+        <li>Physical water samples at specific depths (up to 15m)</li>
+        <li>Continuous real-time data transmission</li>
+        <li>Compliance-ready data for councils and regulators</li>
+      </ul>
+      <div class="use-cases">
+        <span class="tag tag-cyan">Harmful Algal Bloom Detection</span>
+        <span class="tag tag-cyan">Freshwater Health</span>
+        <span class="tag tag-cyan">Council Compliance</span>
+        <span class="tag tag-cyan">Research</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Bathymetric Surveying -->
+<div id="bathymetry" class="service-detail">
+  <div class="service-layout reverse">
+    <div class="service-detail-img">
+      <img src="Maki Products/USV/USV_screenshots/ship_aerial_wake.jpg" alt="MĀKI USV bathymetric survey in action" />
+    </div>
+    <div class="service-detail-text fade-up">
+      <div class="section-label">02</div>
+      <h2>Bathymetric Surveying &amp; Mapping</h2>
+      <p>High-resolution underwater depth mapping using single-beam or multibeam sonar. The MĀKI MK-III achieves centimetre-level positional accuracy via RTK GNSS integration.</p>
+      <p>Deliverables include full depth charts, sediment volume analysis, and sludge thickness profiles — critical for dredging planning, flood modelling, and infrastructure design.</p>
+      <ul class="detail-list">
+        <li>Lakes, rivers, coastal zones, stormwater / wastewater ponds</li>
+        <li>Single-beam and multi-beam sonar options</li>
+        <li>RTK GNSS — centimetre-level accuracy</li>
+        <li>Sediment volume and sludge thickness profiling</li>
+        <li>Dredging planning and flood risk analysis</li>
+      </ul>
+      <div class="use-cases">
+        <span class="tag tag-cyan">Flood Risk</span>
+        <span class="tag tag-cyan">Dredging Planning</span>
+        <span class="tag tag-cyan">Habitat Monitoring</span>
+        <span class="tag tag-cyan">Infrastructure</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3. Topographic -->
+<div id="topographic" class="service-detail">
+  <div class="service-layout">
+    <div class="service-detail-img">
+      <img src="Maki Products/opography and Bathymetry Services/maki_services_screenshots/3d_terrain_model.jpg" alt="3D terrain model from MĀKI topographic survey" />
+    </div>
+    <div class="service-detail-text fade-up">
+      <div class="section-label">03</div>
+      <h2>Topographic &amp; Topo-Bathymetric Surveying</h2>
+      <p>Drone-based photogrammetry maps land, shorelines, and surrounding environments into high-resolution 2D and 3D models.</p>
+      <p>MĀKI's most comprehensive offering combines aerial drone mapping above the waterline with sonar data from below — producing a single unified dataset spanning the full environment. Used for Ōtorohanga District Council's Aotea Harbour survey.</p>
+      <ul class="detail-list">
+        <li>Orthophotos, 2D maps, and 3D terrain models</li>
+        <li>Above + below waterline combined dataset</li>
+        <li>Erosion monitoring and shoreline change detection</li>
+        <li>Construction support and land-use assessment</li>
+        <li>Environmental restoration planning</li>
+      </ul>
+      <div class="use-cases">
+        <span class="tag tag-cyan">Lake Management</span>
+        <span class="tag tag-cyan">Flood Modelling</span>
+        <span class="tag tag-cyan">Erosion Monitoring</span>
+        <span class="tag tag-cyan">Engineering</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Asset Inspection -->
+<div id="inspection" class="service-detail">
+  <div class="service-layout reverse">
+    <div class="service-detail-img">
+      <img src="Maki Products/USV/USV_screenshots/ship_closeup.jpg" alt="MĀKI USV closeup" />
+    </div>
+    <div class="service-detail-text fade-up">
+      <div class="section-label">04</div>
+      <h2>Asset Inspection &amp; Management</h2>
+      <p>Using ROVs, drones, and specialised sensors to inspect hard-to-reach infrastructure — without the cost and risk of manual access. Detect structural wear, cracks, biofouling, and corrosion remotely.</p>
+      <ul class="detail-list">
+        <li>Dams, bridges, and pipelines</li>
+        <li>Aquaculture facilities and harbour assets</li>
+        <li>Biofouling and structural wear detection</li>
+        <li>HD camera and sonar payloads</li>
+        <li>Repeatable scheduled inspection programmes</li>
+      </ul>
+      <div class="use-cases">
+        <span class="tag tag-cyan">Dam Inspection</span>
+        <span class="tag tag-cyan">Aquaculture</span>
+        <span class="tag tag-cyan">Harbour</span>
+        <span class="tag tag-cyan">Pipeline</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section style="padding:5rem 2.5rem;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(0,191,255,0.07) 0%,transparent 70%);">
+  <div class="section-label" style="justify-content:center;">Next Steps</div>
+  <h2>Tell us about your project</h2>
+  <p style="margin:1rem auto 2.5rem;max-width:52ch;">We work across NZ to deliver survey solutions tailored to your waterway, budget, and timeline.</p>
+  <a href="contact.html" class="btn btn-primary">Contact the Team</a>
+</section>
+
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:1.3rem;">
+        <svg viewBox="0 0 32 32" fill="none" width="28" height="28"><circle cx="16" cy="10" r="6" fill="#00BFFF"/><path d="M16 16 L8 28 L16 24 L24 28 Z" fill="#00BFFF" opacity="0.7"/></svg>
+        M<span class="macron">Ā</span>KI
+      </div>
+      <p>Autonomous unmanned vehicles and intelligent monitoring systems. New Zealand made.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#monitoring">Environmental Monitoring</a></li>
+        <li><a href="#bathymetry">Bathymetric Surveying</a></li>
+        <li><a href="#topographic">Topographic Mapping</a></li>
+        <li><a href="#inspection">Asset Inspection</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="products.html#usv">MK-III USV</a></li>
+        <li><a href="products.html#recreational">Inflatable Kayaks</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 MĀKI. New Zealand.</span>
+    <span>info@maki.nz</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('nav').classList.add('scrolled');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 0);
+  });
+</script>
+</body>
+</html>

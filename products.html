@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products — MĀKI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .products-section {
+      padding: 7rem 2.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .products-section + .products-section {
+      border-top: 1px solid rgba(0,191,255,0.08);
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .product-card {
+      background: var(--navy-mid);
+      border: 1px solid rgba(0,191,255,0.1);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
+    }
+    .product-card:hover {
+      border-color: rgba(0,191,255,0.4);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    }
+    .product-img {
+      height: 220px;
+      background: var(--navy-light);
+      overflow: hidden;
+      position: relative;
+    }
+    .product-img img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .product-card:hover .product-img img { transform: scale(1.06); }
+    .product-img-placeholder {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--navy-light), rgba(0,191,255,0.05));
+    }
+    .product-status {
+      position: absolute;
+      top: 12px; right: 12px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+      border-radius: 3px;
+    }
+    .status-available {
+      background: rgba(0,191,255,0.2);
+      color: var(--cyan);
+      border: 1px solid rgba(0,191,255,0.4);
+    }
+    .status-dev {
+      background: rgba(245,168,0,0.15);
+      color: var(--yellow);
+      border: 1px solid rgba(245,168,0,0.3);
+    }
+    .product-body {
+      padding: 1.75rem;
+    }
+    .product-body h3 { font-size: 1.15rem; margin-bottom: 0.5rem; }
+    .product-body p  { font-size: 0.9rem; margin-bottom: 1.25rem; }
+    .product-specs {
+      list-style: none;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .product-specs li {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      padding: 0.35rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+    .product-specs li:last-child { border: none; }
+    .spec-label { color: var(--grey); }
+    .spec-val   { color: var(--white); font-weight: 600; }
+    .usv-hero {
+      background: linear-gradient(135deg, var(--navy-mid) 0%, rgba(0,40,80,0.5) 100%);
+      border: 1px solid rgba(0,191,255,0.15);
+      border-radius: 10px;
+      padding: 3rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+    @media (max-width: 768px) { .usv-hero { grid-template-columns: 1fr; } }
+    .usv-hero-img {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+    .usv-hero-img img { width: 100%; height: 100%; object-fit: cover; }
+    .usv-hero-text h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1rem; }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin: 1.5rem 0;
+    }
+    .spec-item {
+      background: rgba(0,191,255,0.05);
+      border: 1px solid rgba(0,191,255,0.1);
+      border-radius: 6px;
+      padding: 0.75rem;
+    }
+    .spec-item .spec-key {
+      font-size: 0.72rem;
+      color: var(--cyan);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .spec-item .spec-value {
+      font-size: 0.9rem;
+      color: var(--white);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<nav id="nav" class="scrolled">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 32 32" fill="none" width="32" height="32"><circle cx="16" cy="10" r="6" fill="#00BFFF"/><path d="M16 16 L8 28 L16 24 L24 28 Z" fill="#00BFFF" opacity="0.7"/></svg>
+    M<span class="macron">Ā</span>KI
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="products.html" class="active">Products</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contact.html" class="nav-cta">Get in Touch</a></li>
+  </ul>
+</nav>
+
+<div class="page-hero">
+  <div class="section-label" style="justify-content:center;">Hardware</div>
+  <h1>MĀKI <span class="text-cyan">Products</span></h1>
+  <p>From professional autonomous survey platforms to recreational water craft — all built on the same NZ-designed hardware foundation.</p>
+</div>
+
+<!-- Technical Products -->
+<div id="technical" class="products-section">
+  <div class="section-label">Technical</div>
+  <h2>Survey Platforms</h2>
+  <p style="margin-top:0.75rem;">Professional-grade autonomous hardware for industry, research, and government clients.</p>
+
+  <!-- MK-III Feature -->
+  <div class="usv-hero fade-up" style="margin-top:2.5rem;">
+    <div class="usv-hero-img">
+      <img src="Maki Products/USV/USV_screenshots/ship_on_water_sunset.jpg" alt="MĀKI MK-III USV on water at sunset" />
+    </div>
+    <div class="usv-hero-text">
+      <span class="tag tag-cyan" style="margin-bottom:1rem;display:inline-block;">Flagship Platform</span>
+      <h2>MĀKI MK-III USV</h2>
+      <p>The MK-III is MĀKI's most advanced autonomous surface vessel — integrating RTK GNSS, 4G connectivity, long-range telemetry, multibeam sonar, and modular sensor payload capability in a compact yellow hull.</p>
+      <div class="spec-grid">
+        <div class="spec-item"><div class="spec-key">Positioning</div><div class="spec-value">RTK GNSS (cm accuracy)</div></div>
+        <div class="spec-item"><div class="spec-key">Connectivity</div><div class="spec-value">4G + Long-range telemetry</div></div>
+        <div class="spec-item"><div class="spec-key">Sonar</div><div class="spec-value">Single / Multibeam</div></div>
+        <div class="spec-item"><div class="spec-key">Payload</div><div class="spec-value">Modular — client spec</div></div>
+      </div>
+      <a href="contact.html" class="btn btn-primary" style="margin-top:0.5rem;">Enquire About USV</a>
+    </div>
+  </div>
+
+  <!-- Other platforms -->
+  <div class="product-grid">
+    <div class="product-card fade-up" id="usv">
+      <div class="product-img">
+        <img src="Maki Products/USV/USV_screenshots/ship_closeup.jpg" alt="MĀKI USV closeup" />
+        <span class="product-status status-available">Available</span>
+      </div>
+      <div class="product-body">
+        <h3>MK-II USV / Light USV</h3>
+        <p>Earlier USV platforms configurable with FPV and 3D mapping equipment. Suitable for smaller waterways and shallower surveys.</p>
+        <ul class="product-specs">
+          <li><span class="spec-label">Type</span><span class="spec-val">Autonomous Surface Vessel</span></li>
+          <li><span class="spec-label">Use</span><span class="spec-val">Survey, Sampling</span></li>
+        </ul>
+        <a href="contact.html" class="service-link">Enquire <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" id="rov">
+      <div class="product-img">
+        <div class="product-img-placeholder">
+          <svg width="56" height="56" fill="none" stroke="#00BFFF" stroke-width="1.2" viewBox="0 0 24 24" opacity="0.4">
+            <path d="M12 22V12M12 12L6 7M12 12l6-5M2 17l4.5-2.5M22 17l-4.5-2.5"/>
+          </svg>
+        </div>
+        <span class="product-status status-available">Available</span>
+      </div>
+      <div class="product-body">
+        <h3>ROV</h3>
+        <p>Remotely operated vehicle for underwater inspection. HD cameras, sonar, manipulators, and specialised sensors for dam, harbour, and aquaculture applications.</p>
+        <ul class="product-specs">
+          <li><span class="spec-label">Type</span><span class="spec-val">Remotely Operated Vehicle</span></li>
+          <li><span class="spec-label">Payload</span><span class="spec-val">HD cameras, sonar, sensors</span></li>
+        </ul>
+        <a href="contact.html" class="service-link">Enquire <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <div class="product-img-placeholder">
+          <svg width="56" height="56" fill="none" stroke="#00BFFF" stroke-width="1.2" viewBox="0 0 24 24" opacity="0.4">
+            <circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/>
+          </svg>
+        </div>
+        <span class="product-status status-available">Available</span>
+      </div>
+      <div class="product-body">
+        <h3>UAV / Drone Platform</h3>
+        <p>Custom aerial platforms for photogrammetry, vegetation health, erosion mapping, and shoreline analysis. RGB, multispectral, and thermal payload options.</p>
+        <ul class="product-specs">
+          <li><span class="spec-label">Payloads</span><span class="spec-val">RGB / Multispectral / Thermal</span></li>
+          <li><span class="spec-label">CAA</span><span class="spec-val">NZ Compliant</span></li>
+        </ul>
+        <a href="contact.html" class="service-link">Enquire <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Recreational Products -->
+<div id="recreational" class="products-section">
+  <div class="section-label">Recreational</div>
+  <h2>Kayaks &amp; Water Kits</h2>
+  <p style="margin-top:0.75rem;">Born from the same engineering expertise that builds our autonomous platforms — MĀKI's recreational range brings Kiwi innovation to the water.</p>
+
+  <div class="product-grid" style="margin-top:2.5rem;">
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <div class="product-img-placeholder">
+          <svg width="64" height="64" fill="none" stroke="#00BFFF" stroke-width="1.2" viewBox="0 0 24 24" opacity="0.35">
+            <path d="M20 21c-1.654 0-3.169-.974-4.5-2-1.331-1.026-2.846-2-4.5-2s-3.169.974-4.5 2C5.169 21.026 3.654 22 2 22M2 3l10 10L22 3"/>
+          </svg>
+        </div>
+        <span class="product-status status-available">Available Now</span>
+      </div>
+      <div class="product-body">
+        <h3>MĀKI Inflatable Kayak — Single</h3>
+        <p>Full Drop-Stitch construction — rigid enough to stand on, yet inflates quickly and packs small. Performs like a hard-shell. Perfect for fishing, recreation, and adventure.</p>
+        <ul class="product-specs">
+          <li><span class="spec-label">Construction</span><span class="spec-val">Drop-Stitch</span></li>
+          <li><span class="spec-label">Weight rating</span><span class="spec-val">120+ kg</span></li>
+          <li><span class="spec-label">Standing</span><span class="spec-val">Yes — rigid enough</span></li>
+        </ul>
+        <a href="contact.html" class="service-link">Buy / Enquire <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <div class="product-img-placeholder">
+          <svg width="64" height="64" fill="none" stroke="#00BFFF" stroke-width="1.2" viewBox="0 0 24 24" opacity="0.35">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 3a4 4 0 110 8 4 4 0 010-8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+        </div>
+        <span class="product-status status-available">Available Now</span>
+      </div>
+      <div class="product-body">
+        <h3>MĀKI Inflatable Kayak — Double</h3>
+        <p>Two-person Drop-Stitch kayak. Same rigidity and performance as the single, built for tandem paddling. Great for couples, family fishing, and guided tours.</p>
+        <ul class="product-specs">
+          <li><span class="spec-label">Construction</span><span class="spec-val">Drop-Stitch</span></li>
+          <li><span class="spec-label">Capacity</span><span class="spec-val">2 persons</span></li>
+          <li><span class="spec-label">Standing</span><span class="spec-val">Yes</span></li>
+        </ul>
+        <a href="contact.html" class="service-link">Buy / Enquire <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="product-card fade-up" id="kits">
+      <div class="product-img">
+        <div class="product-img-placeholder">
+          <svg width="64" height="64" fill="none" stroke="#F5A800" stroke-width="1.2" viewBox="0 0 24 24" opacity="0.35">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <span class="product-status status-dev">Coming Soon</span>
+      </div>
+      <div class="product-body">
+        <h3>Motorised Kayak Kit</h3>
+        <p>Plug-and-play electric motor kit for MĀKI kayaks. Transform your inflatable into a powered vessel. Sign up to be notified on launch.</p>
+        <ul class="product-specs">
+          <li><span class="spec-label">Type</span><span class="spec-val">Electric motor kit</span></li>
+          <li><span class="spec-label">Compatibility</span><span class="spec-val">MĀKI kayak range</span></li>
+          <li><span class="spec-label">Status</span><span class="spec-val">In development</span></li>
+        </ul>
+        <a href="contact.html" class="service-link">Notify Me <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <div class="product-img-placeholder">
+          <svg width="64" height="64" fill="none" stroke="#F5A800" stroke-width="1.2" viewBox="0 0 24 24" opacity="0.35">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4"/>
+          </svg>
+        </div>
+        <span class="product-status status-dev">In Development</span>
+      </div>
+      <div class="product-body">
+        <h3>Drop-Stitch E-Kayak with Remote Steering</h3>
+        <p>A prototype electric kayak with remote steering capability — field tested successfully. MĀKI's recreational line pushing into autonomous territory.</p>
+        <ul class="product-specs">
+          <li><span class="spec-label">Drive</span><span class="spec-val">Electric + Remote Steering</span></li>
+          <li><span class="spec-label">Status</span><span class="spec-val">Prototype / Field Tested</span></li>
+        </ul>
+        <a href="contact.html" class="service-link">Register Interest <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+
+    <div class="product-card fade-up">
+      <div class="product-img">
+        <div class="product-img-placeholder">
+          <svg width="64" height="64" fill="none" stroke="#00BFFF" stroke-width="1.2" viewBox="0 0 24 24" opacity="0.35">
+            <path d="M3 12a9 9 0 1018 0 9 9 0 00-18 0"/><path d="M3 12h18M12 3a15 15 0 010 18"/>
+          </svg>
+        </div>
+        <span class="product-status status-available">Available</span>
+      </div>
+      <div class="product-body">
+        <h3>GPS Bait Boat / Vessel Kits</h3>
+        <p>DIY kits adding smart GPS and autonomous capabilities to existing recreational water equipment. Perfect for fishing and recreational water use.</p>
+        <ul class="product-specs">
+          <li><span class="spec-label">Type</span><span class="spec-val">GPS kit / bait boat</span></li>
+          <li><span class="spec-label">Autonomy</span><span class="spec-val">GPS waypoint control</span></li>
+        </ul>
+        <a href="contact.html" class="service-link">Enquire <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section style="padding:5rem 2.5rem;text-align:center;background:radial-gradient(ellipse at 50% 0%,rgba(0,191,255,0.07) 0%,transparent 70%);">
+  <h2>Custom solutions available</h2>
+  <p style="margin:1rem auto 2.5rem;max-width:52ch;">Need a platform configured for a specific sensor suite or application? MĀKI builds end-to-end — talk to the team.</p>
+  <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+</section>
+
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="font-size:1.3rem;">
+        <svg viewBox="0 0 32 32" fill="none" width="28" height="28"><circle cx="16" cy="10" r="6" fill="#00BFFF"/><path d="M16 16 L8 28 L16 24 L24 28 Z" fill="#00BFFF" opacity="0.7"/></svg>
+        M<span class="macron">Ā</span>KI
+      </div>
+      <p>Autonomous unmanned vehicles and intelligent monitoring systems. New Zealand made.</p>
+    </div>
+    <div class="footer-col"><h4>Products</h4><ul><li><a href="#usv">MK-III USV</a></li><li><a href="#rov">ROVs</a></li><li><a href="#recreational">Kayaks</a></li><li><a href="#kits">Motor Kits</a></li></ul></div>
+    <div class="footer-col"><h4>Services</h4><ul><li><a href="services.html">All Services</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><span>© 2026 MĀKI. New Zealand.</span><span>info@maki.nz</span></div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 0);
+  });
+</script>
+</body>
+</html>
